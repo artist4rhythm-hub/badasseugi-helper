@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>받아쓰기 도우미</title>
+<meta name="theme-color" content="#0E0E0E">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="받아쓰기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/app.css?v=0.1.0">
+</head>
+<body>
+<div id="boot" class="boot">불러오는 중…</div>
+
+<!-- 로그인 -->
+<section id="v-login" class="screen hidden">
+  <div class="login-wrap">
+    <div class="mono tag">BADA/SSEUGI — 받아쓰기 도우미</div>
+    <h1 class="hero">듣고,<br>받고,<br><span class="hl">적는다.</span></h1>
+    <p class="lead">초대받은 가족·친구만 쓰는 비공개 도구입니다.<br>구글 계정으로 로그인하세요.</p>
+    <button id="btn-login" class="btn big accent">G&nbsp;&nbsp;구글로 로그인</button>
+    <p class="small mono" id="login-msg"></p>
+  </div>
+</section>
+
+<!-- 승인 대기 -->
+<section id="v-pending" class="screen hidden">
+  <div class="card-wrap">
+    <div class="mono tag">STATUS ▸ 승인 대기</div>
+    <h1 class="title">관리자 승인을 기다리고 있어요</h1>
+    <p>승인되면 이 화면이 자동으로 바뀝니다. 관리자에게 한마디 남기면 더 빨리 처리돼요.</p>
+    <form id="f-access" class="stack">
+      <label for="access-msg">관리자에게 남길 말</label>
+      <textarea id="access-msg" rows="3" placeholder="예: 저 OO이에요. 설교 녹음 정리하려고요."></textarea>
+      <label class="check"><input type="checkbox" id="access-agree" required> 본인 영상·허락받은 자료만 받고, 받은 파일을 다시 퍼뜨리지 않겠습니다.</label>
+      <button class="btn accent" type="submit">승인 요청 보내기</button>
+      <p class="small mono" id="access-state"></p>
+    </form>
+    <button class="btn ghost" data-act="logout">다른 계정으로 로그인</button>
+  </div>
+</section>
+
+<!-- 차단 -->
+<section id="v-blocked" class="screen hidden">
+  <div class="card-wrap">
+    <div class="mono tag">STATUS ▸ 사용 중지</div>
+    <h1 class="title">이 계정은 사용이 중지되었습니다</h1>
+    <p>관리자에게 문의해 주세요.</p>
+    <button class="btn ghost" data-act="logout">로그아웃</button>
+  </div>
+</section>
+
+<!-- 앱 본체 -->
+<section id="v-app" class="screen hidden">
+  <header class="topbar">
+    <div class="brand mono">BADA/SSEUGI <span class="ver" id="app-ver"></span></div>
+    <nav class="nav mono" id="nav">
+      <a href="#work" data-tab="work">[작업]</a>
+      <a href="#history" data-tab="history">[기록]</a>
+      <a href="#connect" data-tab="connect">[연결]</a>
+      <a href="#help" data-tab="help">[요청]</a>
+      <a href="#admin" data-tab="admin" class="admin-only hidden">[관리자]</a>
+    </nav>
+    <div class="top-right">
+      <button id="btn-install" class="chip hidden" title="홈 화면에 바로가기 추가">⤓ 홈 화면에 추가</button>
+      <span id="engine-chip" class="chip off mono">ENGINE ○ OFF</span>
+      <button class="chip" data-act="logout" id="me-chip">로그아웃</button>
+    </div>
+  </header>
+  <div id="notice" class="notice hidden"></div>
+
+  <!-- 작업 -->
+  <main id="t-work" class="tab">
+    <div class="hero-row">
+      <h1 class="hero sm">듣고,<br>받고,<br><span class="hl">적는다.</span></h1>
+      <div class="wave" aria-hidden="true" id="wave"></div>
+    </div>
+    <div id="engine-warn" class="warnbox hidden">이 컴퓨터에서 엔진이 꺼져 있어요. <a href="#connect" data-tab="connect">[연결]</a>에서 설치하거나 켜 주세요. 폰에서는 기록 보기만 됩니다.</div>
+    <form id="f-job" class="urlbar">
+      <label for="job-url" class="urllabel mono">URL ▸</label>
+      <input id="job-url" placeholder="유튜브 주소를 붙여 넣거나, 아래에서 파일을 고르세요" autocomplete="off">
+      <button class="go" type="submit">시작 →</button>
+    </form>
+    <div class="opts mono">
+      <div class="seg" id="mode-seg" role="radiogroup" aria-label="받을 형식">
+        <button type="button" data-mode="audio_text" class="on">● 음원+텍스트</button>
+        <button type="button" data-mode="audio">○ 음원만</button>
+        <button type="button" data-mode="video">○ 영상만</button>
+        <button type="button" data-mode="subs">○ 자막만</button>
+      </div>
+      <label class="sel">언어
+        <select id="job-lang">
+          <option value="auto">자동</option><option value="ko">한국어</option><option value="en">영어</option><option value="ja">일본어</option><option value="zh">중국어</option>
+        </select>
+      </label>
+      <label class="sel">변환
+        <select id="job-provider">
+          <option value="local">내 컴퓨터</option><option value="groq">Groq</option><option value="openai">OpenAI</option>
+        </select>
+      </label>
+      <label class="check sel"><input type="checkbox" id="job-playlist"> 재생목록 전체</label>
+      <label class="filebtn">파일 고르기<input type="file" id="job-file" accept="audio/*,video/*" hidden></label>
+    </div>
+    <p class="small mono" id="job-msg"></p>
+    <div class="cols">
+      <section class="col">
+        <h2 class="h2">진행 중</h2>
+        <div id="live-list" class="joblist"><p class="muted">진행 중인 작업이 없어요.</p></div>
+      </section>
+      <section class="col dark">
+        <div class="row-between mono small"><span id="pv-title">TRANSCRIPT</span><span><a href="#" id="pv-copy">복사 ↗</a></span></div>
+        <div id="pv-body" class="transcript mono">완료된 작업을 누르면 여기에 텍스트가 보여요.</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 기록 -->
+  <main id="t-history" class="tab hidden">
+    <div class="row-between wrap">
+      <h1 class="title">작업 기록</h1>
+      <div class="row wrap">
+        <input id="h-search" class="input" placeholder="제목·텍스트 검색">
+        <label class="check"><input type="checkbox" id="h-fav"> ★만 보기</label>
+      </div>
+    </div>
+    <div id="h-list" class="hlist"></div>
+  </main>
+
+  <!-- 연결 -->
+  <main id="t-connect" class="tab hidden">
+    <h1 class="hero xs">연결, <span class="hl">네 단계</span>면 끝.</h1>
+    <div class="rail" id="rail"></div>
+    <section class="panel" id="step-panel"></section>
+  </main>
+
+  <!-- 요청 -->
+  <main id="t-help" class="tab hidden">
+    <h1 class="title">관리자에게 요청하기</h1>
+    <form id="f-req" class="panel stack">
+      <label for="req-type">종류</label>
+      <select id="req-type" class="input">
+        <option value="feature">기능 제안</option><option value="bug">오류 신고</option><option value="help">사용 도움</option><option value="etc">기타</option>
+      </select>
+      <label for="req-msg">내용</label>
+      <textarea id="req-msg" rows="4" required placeholder="어떤 점이 불편했는지, 무엇이 있으면 좋겠는지 적어 주세요."></textarea>
+      <label class="check"><input type="checkbox" id="req-diag" checked> 오류 분석용 기기 정보(운영체제·엔진 버전) 함께 보내기</label>
+      <button class="btn accent" type="submit">보내기</button>
+      <p class="small mono" id="req-state"></p>
+    </form>
+    <h2 class="h2">내 요청</h2>
+    <div id="my-reqs" class="hlist"></div>
+  </main>
+
+  <!-- 관리자 -->
+  <main id="t-admin" class="tab hidden">
+    <div class="row-between wrap">
+      <h1 class="title">관리자</h1>
+      <div class="seg mono" id="admin-seg">
+        <button type="button" data-a="pending" class="on">승인 대기</button>
+        <button type="button" data-a="users">사용자</button>
+        <button type="button" data-a="reqs">요청함</button>
+        <button type="button" data-a="monitor">사용 현황</button>
+        <button type="button" data-a="config">설정</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <section id="admin-body" class="panel"></section>
+  </main>
+</section>
+
+<!-- 텍스트 보기 창 -->
+<dialog id="dlg" class="dlg">
+  <form method="dialog" class="dlg-head"><strong id="dlg-title"></strong><button class="btn ghost" aria-label="닫기">닫기 ✕</button></form>
+  <div class="row wrap dlg-tools">
+    <button class="btn" data-dl="txt">TXT 저장</button>
+    <button class="btn" data-dl="srt">SRT 저장</button>
+    <button class="btn" data-dl="md">메모 포함 MD</button>
+    <button class="btn" id="dlg-copy">전체 복사</button>
+  </div>
+  <label for="dlg-note" class="small">내 메모</label>
+  <textarea id="dlg-note" rows="2" class="input"></textarea>
+  <pre id="dlg-body" class="transcript mono light"></pre>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="js/app.js?v=0.1.0"></script>
+</body>
+</html>

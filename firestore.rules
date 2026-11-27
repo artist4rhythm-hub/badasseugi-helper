@@ -1,0 +1,80 @@
+rules_version = '2';
+// 받아쓰기 도우미 — Firestore 보안 규칙 v0.1.0
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function hasProfile() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function isAdmin() { return hasProfile() && me().role == 'admin' && me().status == 'approved'; }
+    function isApproved() { return hasProfile() && me().status == 'approved'; }
+    function invited() { return exists(/databases/$(database)/documents/invites/$(myEmail())); }
+
+    // 사용자 프로필
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // 처음 로그인할 때 본인이 만듦: 초대 메일만 바로 승인, 나머지는 대기
+      // (첫 관리자는 Firebase 콘솔에서 role: "admin", status: "approved" 로 직접 지정)
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.email == myEmail()
+        && request.resource.data.keys().hasOnly(['email','name','photo','status','role','createdAt','lastSeen'])
+        && ((request.resource.data.status == 'approved' && request.resource.data.role == 'user' && invited())
+            || (request.resource.data.status == 'pending' && request.resource.data.role == 'user'));
+      // 본인은 이름·사진·접속시간·요청메모만 바꿀 수 있음
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','photo','lastSeen','requestNote','agreedAt']));
+      allow delete: if isAdmin();
+
+      // 내 작업 기록 (텍스트 포함) — 본인만
+      match /jobs/{jobId} {
+        allow read, write: if signedIn() && request.auth.uid == uid && isApproved();
+      }
+      // 내 컴퓨터 목록 — 본인 쓰기, 관리자 읽기
+      match /devices/{deviceId} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow write: if signedIn() && request.auth.uid == uid && isApproved();
+      }
+    }
+    // 관리자 화면에서 모든 컴퓨터 목록 보기
+    match /{path=**}/devices/{deviceId} {
+      allow read: if isAdmin();
+    }
+
+    // 미리 승인할 메일
+    match /invites/{email} {
+      allow get: if signedIn() && (myEmail() == email || isAdmin());
+      allow list, write: if isAdmin();
+    }
+
+    // 관리자에게 요청하기
+    match /requests/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.message is string && request.resource.data.message.size() <= 2000;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // 사용 통계 (시간·건수만, 내용 없음)
+    match /stats/{id} {
+      allow read: if signedIn() && (id.matches(request.auth.uid + '_.*') || isAdmin());
+      allow create, update: if isApproved() && id.matches(request.auth.uid + '_[0-9]{6}')
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    // 오류 기록 (시스템 개선용)
+    match /events/{id} {
+      allow create: if isApproved() && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if isAdmin();
+    }
+
+    // 앱 설정 (공지·최신 엔진 버전)
+    match /config/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
