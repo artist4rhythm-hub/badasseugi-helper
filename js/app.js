@@ -1,3 +1,4 @@
+/* v0.1.1 (2026-12-03): 관제탑 접속 통계를 «관리자» 화면 머리(칸 고르기 옆)로 옮김(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc, query, orderBy, limit, where, serverTimestamp, increment } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -5,7 +6,7 @@ import { firebaseConfig, ADMIN_EMAILS } from './firebase-config.js';
 import * as Eng from './engine.js';
 import { mountAdmin } from './admin.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.1.1';
 const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
 const fb = initializeApp(firebaseConfig);
 const auth = getAuth(fb);
