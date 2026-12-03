@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받아쓰기 도우미 — 처음 연결 안내</title>
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/app.css?v=0.1.2">
+<style>
+.g-wrap{max-width:900px;margin:0 auto;padding:28px 24px 80px}
+.g-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+.g-toc a{border:2px solid var(--ink);padding:6px 12px;text-decoration:none;font-family:var(--mono);font-size:14px;background:var(--white)}
+.g-step{display:flex;gap:18px;border-top:3px solid var(--ink);padding:22px 0}
+.g-n{font-family:var(--disp);font-size:56px;line-height:.9;min-width:78px}
+.g-b{flex:1;min-width:0}
+.g-b h3{margin:0 0 8px;font-size:20px}
+.g-b p,.g-b li{line-height:1.8}
+.g-tip{border:2px dashed var(--ink);background:var(--white);padding:12px 14px;margin:12px 0}
+.g-warn{background:#FFE7D6;border:2px solid var(--ink);padding:12px 14px;margin:12px 0}
+.g-key{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;padding:0 8px;font-family:var(--mono);font-size:14px;background:var(--white);margin:0 2px}
+.fake{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);margin:12px 0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:13px}
+.fake .bar{background:#2A2A2A;padding:6px 10px;display:flex;gap:6px;border:0;height:auto}
+.fake .bar i{width:10px;height:10px;border-radius:50%;background:#666;display:block}
+.fake .body{padding:12px 14px;line-height:1.9;white-space:pre-wrap;overflow-x:auto}
+.fake .ok{color:var(--acc)}
+h2.sec{font-family:var(--disp);font-weight:400;font-size:36px;margin:48px 0 6px;scroll-margin-top:20px}
+.faq dt{font-weight:700;margin-top:16px}
+.faq dd{margin:4px 0 0;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand mono">BADA/SSEUGI — 처음 연결 안내</div>
+  <nav class="nav mono"><a href="./#work">[앱으로 돌아가기]</a></nav>
+</header>
+<main class="g-wrap">
+  <h1 class="hero xs">처음이라도 <span class="hl">15분</span>이면 끝.</h1>
+  <p class="lead">받아쓰기 도우미는 <strong>화면(이 웹사이트)</strong>과 <strong>엔진(내 컴퓨터에 까는 작은 프로그램)</strong> 두 조각으로 움직입니다. 화면은 어디서나 열리지만, 실제로 유튜브를 받고 글자로 바꾸는 일은 내 컴퓨터의 엔진이 합니다. 그래서 컴퓨터마다 한 번만 엔진을 깔아 주면 됩니다.</p>
+  <div class="g-toc">
+    <a href="#s1">① 로그인·승인</a><a href="#s2">② 맥에 엔진 설치</a><a href="#s3">③ 윈도우에 엔진 설치</a><a href="#s4">④ 변환 방식 고르기</a><a href="#s5">⑤ 첫 작업 해보기</a><a href="#s6">⑥ 폰에서 보기</a><a href="#s7">문제가 생기면</a>
+  </div>
+
+  <h2 class="sec" id="s1">① 로그인·승인</h2>
+  <div class="g-step"><div class="g-n">01</div><div class="g-b">
+    <h3>구글로 로그인</h3>
+    <p>크롬으로 <a href="./">받아쓰기 도우미</a>를 열고 <strong>구글로 로그인</strong>을 누르세요. 작은 창이 뜨면 평소 쓰는 구글 계정을 고릅니다.</p>
+  </div></div>
+  <div class="g-step"><div class="g-n">02</div><div class="g-b">
+    <h3>승인 기다리기</h3>
+    <p>"관리자 승인을 기다리고 있어요"가 나오면 정상입니다. 관리자에게 한마디 남기고 <strong>승인 요청 보내기</strong>를 누르세요. 승인되면 화면이 저절로 바뀝니다.</p>
+    <div class="g-tip">관리자가 내 메일을 미리 등록해 두었다면 이 단계 없이 바로 들어갑니다.</div>
+  </div></div>
+
+  <h2 class="sec" id="s2">② 맥에 엔진 설치</h2>
+  <p>애플 실리콘(M1~M4)·인텔 맥 모두 같은 방법입니다. <strong>명령 한 줄을 복사해서 붙여 넣기만</strong> 하면 됩니다.</p>
+  <div class="g-step"><div class="g-n">01</div><div class="g-b">
+    <h3>설치 명령 복사</h3>
+    <p>앱 위쪽 <strong>[연결]</strong> → <strong>01 엔진 설치</strong> 화면의 검은 상자 옆 <strong>복사</strong>를 누르세요. 아래와 같은 한 줄이 복사됩니다.</p>
+    <div class="codebox"><code>curl -fsSL https://… /install-mac.sh | bash   (실제 명령은 승인 후 앱의 [연결]에서 복사)</code></div>
+  </div></div>
+  <div class="g-step"><div class="g-n">02</div><div class="g-b">
+    <h3>터미널 열기</h3>
+    <p>키보드에서 <span class="g-key">⌘ Cmd</span> + <span class="g-key">스페이스</span>를 누르고 <strong>터미널</strong>이라고 입력한 뒤 <span class="g-key">Enter</span>. 아래처럼 생긴 검은(또는 흰) 창이 열립니다.</p>
+    <div class="fake"><div class="bar"><i></i><i></i><i></i></div><div class="body">leehyunwoo@MacStudio ~ % <span class="ok">▌</span></div></div>
+  </div></div>
+  <div class="g-step"><div class="g-n">03</div><div class="g-b">
+    <h3>붙여 넣고 Enter</h3>
+    <p>터미널 창을 한 번 클릭하고 <span class="g-key">⌘ Cmd</span> + <span class="g-key">V</span> → <span class="g-key">Enter</span>. 1/6 ~ 6/6 단계가 차례로 지나가며 5~10분 걸립니다. <strong>창을 닫지 말고 기다려 주세요.</strong></p>
+    <div class="fake"><div class="bar"><i></i><i></i><i></i></div><div class="body">▶ 1/6 Node 런타임 (arm64)
+▶ 2/6 yt-dlp (유튜브 받기)
+▶ 3/6 Deno (유튜브 보안 확인 처리)
+▶ 4/6 ffmpeg (음원 변환)
+▶ 5/6 엔진 본체
+▶ 6/6 자동 실행 등록
+<span class="ok">✓ 완료! 엔진이 켜졌습니다.</span></div></div>
+    <div class="g-warn">비밀번호를 물어보면 맥 로그인 비밀번호를 입력하세요. 입력해도 글자가 안 보이는 게 정상입니다. (Homebrew가 있는 맥에서만 가끔 물어봅니다)</div>
+  </div></div>
+  <div class="g-step"><div class="g-n">04</div><div class="g-b">
+    <h3>앱으로 돌아오기</h3>
+    <p>"✓ 완료!"가 보이면 터미널은 닫아도 됩니다. 앱 오른쪽 위가 <span class="badge ok">ENGINE ● ON</span>으로 바뀌면 성공입니다. 이제 컴퓨터를 켤 때마다 엔진이 알아서 켜집니다.</p>
+    <div class="g-tip">크롬이 "<strong>로컬 네트워크의 기기에 액세스</strong>하도록 허용할까요?"라고 물으면 <strong>허용</strong>을 누르세요. 화면이 내 컴퓨터의 엔진과 대화하기 위해 꼭 필요합니다.</div>
+  </div></div>
+
+  <h2 class="sec" id="s3">③ 윈도우에 엔진 설치</h2>
+  <div class="g-step"><div class="g-n">01</div><div class="g-b">
+    <h3>PowerShell 열기</h3>
+    <p><strong>시작 버튼</strong>을 마우스 오른쪽 클릭 → <strong>터미널</strong> 또는 <strong>Windows PowerShell</strong>을 누르세요. (관리자 권한은 필요 없습니다)</p>
+  </div></div>
+  <div class="g-step"><div class="g-n">02</div><div class="g-b">
+    <h3>붙여 넣고 Enter</h3>
+    <p>앱 <strong>[연결]</strong>에서 윈도우용 명령을 복사한 뒤, 파란 창 안에서 <strong>마우스 오른쪽 클릭</strong>(=붙여넣기) → <span class="g-key">Enter</span>.</p>
+    <div class="codebox"><code>powershell -ExecutionPolicy Bypass -c "irm https://… | iex"   (실제 명령은 승인 후 앱의 [연결]에서 복사)</code></div>
+    <p>"DONE!"이 나오면 끝입니다. 바탕화면에 <strong>Start Badasseugi Engine</strong> 바로가기도 생깁니다. 엔진이 꺼져 있으면 이걸 더블클릭하세요.</p>
+    <div class="g-warn">파란 경고창(Windows의 PC 보호)이 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</div>
+  </div></div>
+
+  <h2 class="sec" id="s4">④ 변환 방식 고르기</h2>
+  <p>음성을 글자로 바꿀 곳을 고릅니다. <strong>무료로 충분합니다.</strong></p>
+  <div class="grid3">
+    <div class="opt on"><div class="k">무료 · 키 없음 · 추천</div><div class="t">내 컴퓨터</div><div class="d">애플 실리콘 맥·좋은 윈도우 PC. [연결] → 03에서 <strong>모델 받기</strong>(1.6GB, 한 번만)를 누르면 끝. 녹음이 밖으로 나가지 않아요.</div></div>
+    <div class="opt"><div class="k">무료 · 키 필요</div><div class="t">Groq</div><div class="d">인텔 맥·느린 노트북용. 하루 약 8시간 무료. 아래 방법으로 키를 1분 만에 만듭니다.</div></div>
+    <div class="opt"><div class="k">유료 · 키 필요</div><div class="t">OpenAI</div><div class="d">ChatGPT <strong>Pro</strong> 구독자는 매달 API 크레딧이 나와 사실상 무료. Plus·무료 구독은 해당 없음.</div></div>
+  </div>
+  <div class="g-step"><div class="g-n">G</div><div class="g-b">
+    <h3>Groq 키 만들기 (1분)</h3>
+    <ol>
+      <li>[연결] → <strong>04 API 키</strong> → <strong>키 만들기 페이지 열기</strong></li>
+      <li>구글로 로그인 → <strong>Create API Key</strong> → 이름 "받아쓰기" → <strong>Submit</strong></li>
+      <li>나온 키 옆 <strong>Copy</strong>를 누르고, 받아쓰기 도우미 탭으로 돌아오기만 하세요. 엔진이 복사된 키를 찾아 <strong>자동으로 연결</strong>합니다.</li>
+    </ol>
+    <div class="g-tip">ChatGPT Plus·Gemini 유료 구독처럼 <strong>월 구독으로는 연결되지 않아요.</strong> 꼭 "API 키"가 필요합니다. 키는 내 컴퓨터에만 저장되고 관리자도 볼 수 없습니다.</div>
+  </div></div>
+
+  <h2 class="sec" id="s5">⑤ 첫 작업 해보기</h2>
+  <div class="g-step"><div class="g-n">01</div><div class="g-b">
+    <h3>주소 붙여 넣기</h3>
+    <p>[작업] 탭의 큰 입력칸에 유튜브 주소를 붙여 넣고, <strong>● 음원+텍스트</strong>를 고른 뒤 <strong>시작 →</strong>.</p>
+  </div></div>
+  <div class="g-step"><div class="g-n">02</div><div class="g-b">
+    <h3>결과 보기</h3>
+    <p>진행 막대가 끝나면 작업을 누르면 오른쪽에 텍스트가 보입니다. 파일은 <strong>다운로드 → 받아쓰기도우미</strong> 폴더에 mp3·txt·srt로 저장되고, [기록] 탭에도 자동 보관됩니다. 1시간 설교 기준: 다운로드 1~2분 + 받아쓰기 몇 분.</p>
+    <div class="g-tip">재생목록 전체를 받으려면 <strong>재생목록 전체</strong>에 체크하세요. 자막이 이미 있는 영상은 <strong>자막만</strong>이 몇 초면 끝나 가장 빠릅니다.</div>
+  </div></div>
+
+  <h2 class="sec" id="s6">⑥ 폰에서 보기</h2>
+  <p>폰에는 엔진을 깔 수 없지만, 같은 주소로 로그인하면 <strong>[기록]의 텍스트</strong>를 언제든 볼 수 있어요. 오른쪽 위 <strong>홈 화면에 추가</strong>(아이폰은 사파리 공유 버튼 → 홈 화면에 추가)를 누르면 앱처럼 쓸 수 있습니다.</p>
+
+  <h2 class="sec" id="s7">문제가 생기면</h2>
+  <dl class="faq">
+    <dt>ENGINE ○ OFF 로 나와요</dt>
+    <dd>컴퓨터를 다시 켰다면 1분쯤 기다리세요. 그래도 OFF면 설치 명령을 한 번 더 실행하세요(지워지는 것 없이 다시 켜집니다). 크롬의 "로컬 네트워크 액세스" 허용도 확인하세요.</dd>
+    <dt>"유튜브가 잠시 요청을 막았어요(429)" / "403"</dt>
+    <dd>유튜브가 짧은 시간에 많이 받으면 잠깐 막습니다. 10~30분 뒤 [기록]의 <strong>다시 받기</strong>를 누르세요. 계속되면 [연결] → 02의 <strong>유튜브 도구 지금 업데이트</strong>.</dd>
+    <dt>"모델이 없어요" / "키가 연결되지 않았어요"</dt>
+    <dd>[연결] → 03에서 모델 받기, 또는 04에서 Groq 키 연결을 해 주세요.</dd>
+    <dt>멤버십·비공개 영상</dt>
+    <dd>받을 수 없습니다.</dd>
+    <dt>그래도 안 되면</dt>
+    <dd>앱의 <strong>[요청]</strong> 탭에서 "오류 신고"를 보내 주세요. 기기 정보가 함께 가서 관리자가 원인을 빨리 찾을 수 있어요.</dd>
+  </dl>
+  <p class="small muted" style="margin-top:40px">본인 영상·허락받은 자료에만 사용하고, 받은 파일을 다시 퍼뜨리지 마세요.</p>
+</main>
+</body>
+</html>

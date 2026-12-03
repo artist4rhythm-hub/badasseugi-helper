@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="받아쓰기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/app.css?v=0.1.0">
+<link rel="stylesheet" href="css/app.css?v=0.1.2">
 <style id="hc-menu-css">/* 관제탑 접속 통계 자리 (2026-12-03): 관제탑 주인에게만 보임 · 인쇄 때 숨김 · 글자 줄바꿈 안 함 */
 html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!important}
 [data-hc-menu]{white-space:nowrap}
@@ -32,6 +32,7 @@ html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!imp
     <p class="lead">초대받은 가족·친구만 쓰는 비공개 도구입니다.<br>구글 계정으로 로그인하세요.</p>
     <button id="btn-login" class="btn big accent">G&nbsp;&nbsp;구글로 로그인</button>
     <p class="small mono" id="login-msg"></p>
+    <p><a href="guide.html">처음이신가요? 연결 안내 보기 →</a></p>
   </div>
 </section>
 
@@ -48,6 +49,7 @@ html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!imp
       <button class="btn accent" type="submit">승인 요청 보내기</button>
       <p class="small mono" id="access-state"></p>
     </form>
+    <a href="guide.html" class="small">처음 연결 안내 미리 보기 →</a>
     <button class="btn ghost" data-act="logout">다른 계정으로 로그인</button>
   </div>
 </section>
@@ -71,6 +73,7 @@ html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!imp
       <a href="#history" data-tab="history">[기록]</a>
       <a href="#connect" data-tab="connect">[연결]</a>
       <a href="#help" data-tab="help">[요청]</a>
+      <a href="guide.html">[안내]</a>
       <a href="#admin" data-tab="admin" class="admin-only hidden">[관리자]</a>
     </nav>
     <div class="top-right">
@@ -197,7 +200,7 @@ html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!imp
 
 <div id="toast" class="toast hidden"></div>
 
-<script type="module" src="js/app.js?v=0.1.0"></script>
+<script type="module" src="js/app.js?v=0.1.2"></script>
 <script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="badasseugi-helper" data-menu defer></script>
 </body>
 </html>

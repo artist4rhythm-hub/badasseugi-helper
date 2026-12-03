@@ -10,7 +10,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.2';
 const PORT = 41730;
 const IS_WIN = process.platform === 'win32';
 const IS_MAC = process.platform === 'darwin';
@@ -118,7 +118,8 @@ function friendly(m) {
   if (/Sign in to confirm|bot/i.test(m)) return '유튜브가 확인을 요구해요. 잠시 뒤 다시 하거나 [연결]에서 유튜브 도구를 업데이트해 주세요. (' + m.slice(0, 80) + ')';
   if (/HTTP Error 403/i.test(m)) return '유튜브가 다운로드를 막았어요(403). [연결] → 유튜브 도구 업데이트 후 다시 해 보세요.';
   if (/Private video|members-only|This video is available to this channel/i.test(m)) return '비공개·멤버십 영상이라 받을 수 없어요.';
-  if (/rate limit|429/i.test(m)) return '변환 서비스 무료 한도에 걸렸어요. 잠시 뒤 다시 하거나 다른 변환 방식을 고르세요.';
+  if (/HTTP Error 429|Too Many Requests/i.test(m)) return '유튜브가 잠시 요청을 막았어요(429). 10~30분 뒤 "다시 받기"를 눌러 주세요.';
+  if (/변환 서비스 오류 429|rate limit/i.test(m)) return '변환 서비스 무료 한도에 걸렸어요. 잠시 뒤 다시 하거나 다른 변환 방식을 고르세요.';
   return m.slice(0, 300);
 }
 const safe = (s) => String(s || 'audio').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 120) || 'audio';
@@ -154,9 +155,8 @@ async function doJob(j) {
       return;
     }
     const main = files.find((f) => /\.(mp3|m4a|mp4|webm|mkv|opus)$/i.test(f)) || files[0];
-    media = path.join(dir, main);
-    await moveOut(j, dir, files);
-    media = j.files.find((f) => path.basename(f) === main) || media;
+    const moved = await moveOut(j, dir, files);
+    media = moved[main];
     if (j.mode !== 'audio_text') return;
   }
   // 받아쓰기
@@ -180,8 +180,10 @@ async function listPlaylist(url) {
 }
 async function moveOut(j, dir, files) {
   const moved = [];
-  for (const f of files) { let dest = path.join(OUT, f); if (fs.existsSync(dest)) dest = path.join(OUT, f.replace(/(\.[^.]+)$/, ` (${j.id.slice(-4)})$1`)); await fsp.rename(path.join(dir, f), dest).catch(async () => { await fsp.copyFile(path.join(dir, f), dest); }); moved.push(dest); }
+  const map = {};
+  for (const f of files) { let dest = path.join(OUT, f); if (fs.existsSync(dest)) dest = path.join(OUT, f.replace(/(\.[^.]+)$/, ` (${j.id.slice(-4)})$1`)); await fsp.rename(path.join(dir, f), dest).catch(async () => { await fsp.copyFile(path.join(dir, f), dest); }); moved.push(dest); map[f] = dest; }
   upd(j, { files: j.files.concat(moved) });
+  return map;
 }
 async function probe(f) { if (!T.ffprobe) return 0; try { const r = await run(T.ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]); return parseFloat(r.out) || 0; } catch { return 0; } }
 async function transcribeCloud(j, media, dir, base, prov) {
@@ -291,6 +293,24 @@ async function updateYtdlp() {
 }
 if (!CFG.lastUpdate || Date.now() - CFG.lastUpdate > 86400000) setTimeout(() => updateYtdlp().then((m) => log('yt-dlp', m)), 5000);
 setInterval(() => updateYtdlp().then((m) => log('yt-dlp', m)), 86400000);
+
+// ---------- 엔진 자동 업데이트 (웹사이트에 새 버전이 올라오면 스스로 교체) ----------
+const SITE_BASE = (SITE.base || 'https://artist4rhythm-hub.github.io/badasseugi-helper').replace(/\/$/, '');
+const verNum = (v) => String(v || '0').split('.').map((n) => parseInt(n, 10) || 0).reduce((a, n) => a * 1000 + n, 0);
+async function selfUpdate() {
+  try {
+    if (busy) return;
+    const r = await fetch(SITE_BASE + '/engine/engine.js?t=' + Date.now()); if (!r.ok) return;
+    const code = await r.text(); const m = code.match(/const VERSION = '([\d.]+)'/);
+    if (!m || verNum(m[1]) <= verNum(VERSION) || !code.includes('받아쓰기 도우미 엔진')) return;
+    const tmp = __filename + '.new'; await fsp.writeFile(tmp, code, 'utf8'); await fsp.rename(tmp, __filename);
+    log(`엔진 업데이트 ${VERSION} → ${m[1]}, 다시 시작합니다`);
+    server.close();
+    spawn(process.execPath, [__filename], { detached: true, stdio: 'ignore', windowsHide: true, env: process.env }).unref();
+    setTimeout(() => process.exit(0), 500);
+  } catch (e) { log('자동 업데이트 확인 실패', e.message); }
+}
+setTimeout(selfUpdate, 15000); setInterval(selfUpdate, 6 * 3600 * 1000);
 
 // ---------- HTTP 서버 ----------
 function send(res, code, obj, origin) {

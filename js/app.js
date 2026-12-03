@@ -6,7 +6,7 @@ import { firebaseConfig, ADMIN_EMAILS } from './firebase-config.js';
 import * as Eng from './engine.js';
 import { mountAdmin } from './admin.js';
 
-export const APP_VERSION = '0.1.1';
+export const APP_VERSION = '0.1.2';
 const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
 const fb = initializeApp(firebaseConfig);
 const auth = getAuth(fb);
@@ -200,7 +200,7 @@ function renderLive() {
   box.innerHTML = list.map((j, i) => `<div class="job ${j.state === 'error' ? 'err' : ''}" data-id="${esc(j.id)}" tabindex="0" role="button">
     <span class="no" style="${j.state === 'done' ? 'color:#8A887E' : ''}">${String(i + 1).padStart(2, '0')}</span>
     <div class="meta"><div class="t">${j.playlist ? '[' + esc(j.playlist) + '] ' : ''}${esc(j.title || j.url || j.name)}</div>
-    <div class="p">${esc(j.stepLabel || '')} ${j.state === 'running' ? bar(j.progress) + ' ' + Math.round(j.progress || 0) + '%' : esc(stateLabel[j.state] || j.state)}${j.state === 'error' ? ' — ' + esc(j.error || '') : ''}</div></div>
+    <div class="p">${j.state === 'running' || j.state === 'error' ? esc(j.stepLabel || '') : ''} ${j.state === 'running' ? bar(j.progress) + ' ' + Math.round(j.progress || 0) + '%' : esc(stateLabel[j.state] || j.state)}${j.state === 'error' ? ' — ' + esc(j.error || '') : ''}</div></div>
     ${j.state === 'running' || j.state === 'queued' ? `<button class="btn sm ghost" data-cancel="${esc(j.id)}">취소</button>` : ''}
     ${j.state === 'done' ? `<button class="btn sm" data-open="${esc(j.id)}">폴더</button>` : ''}
   </div>`).join('');
@@ -301,7 +301,7 @@ function renderConnect() {
   const P = $('#step-panel'); const os = osKind();
   if (S.step === 1) {
     const other = os === 'win' ? 'mac' : 'win';
-    P.innerHTML = `<h2 class="h2">01 · 이 컴퓨터에 엔진 설치</h2>
+    P.innerHTML = `<h2 class="h2">01 · 이 컴퓨터에 엔진 설치</h2><p class="small"><a href="guide.html#s2">그림으로 보는 자세한 안내 →</a></p>
       ${os === 'other' ? '<p>폰·태블릿에서는 엔진을 설치할 수 없어요. 맥이나 윈도우 컴퓨터에서 이 화면을 여세요. 폰에서는 [기록]에서 텍스트를 볼 수 있습니다.</p>' : `
       <p>${os === 'mac' ? '<strong>맥</strong>' : '<strong>윈도우</strong>'}을 쓰고 계시네요. 아래 명령 한 줄을 복사해서 붙여 넣기만 하면 필요한 것들이 모두 설치되고, 컴퓨터를 켤 때마다 엔진이 자동으로 켜집니다.</p>
       <ol class="steps">${os === 'mac'
